@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{3pt}
+
+\lstset{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    frame=single,
+    breaklines=true,
+    columns=fullflexible,
+    showstringspaces=false
+}
+
+\newcommand{\resultimage}[3]{%
+    \begin{minipage}[t]{0.48\linewidth}
+        \centering
+        \IfFileExists{#1}
+            {\includegraphics[width=\linewidth]{#1}}
+            {\fbox{\parbox[c][1.8in][c]{0.92\linewidth}{\centering
+                Upload \texttt{#1} here. Use PNG, JPG, or PDF format.}}}
+        \captionof{figure}{#2}
+        \label{#3}
+    \end{minipage}
+}
+
+\newcommand{\codeappendix}[2]{%
+    \subsection*{#1}
+    \IfFileExists{#2}
+        {\lstinputlisting{#2}}
+        {\textit{Upload \texttt{#2} to Overleaf to include this source file.}\par}
+}
+
+\begin{document}
+
+\begin{center}
+    \textbf{CSE 107: Lab 04: Linear Spatial Filtering and Edge Detection.}\\
+    \textbf{[Your name]}\\
+    \textbf{[Your lab day and time]}\\
+    \textbf{[Your TA's name]}\\
+    \textbf{\today}
+\end{center}
+
+\textbf{Abstract:}
+
+[In a few sentences, describe the purpose of this lab at a high level.]
+
+\vspace{0.6em}
+\textbf{Results:}
+
+Figure \ref{fig:smoothing} shows the water tower image after applying a \(3\times3\)
+averaging filter. Figure \ref{fig:edges} shows the result of applying
+\texttt{find\_edges} with a threshold of [threshold value].
+
+\vspace{0.5em}
+\begin{center}
+    \resultimage
+        {watertower_smoothed.png}
+        {Water tower image after \(3\times3\) averaging.}
+        {fig:smoothing}
+    \hfill
+    \resultimage
+        {watertower_edges.png}
+        {Edges detected in the water tower image.}
+        {fig:edges}
+\end{center}
+
+\vspace{0.5em}
+\textbf{Questions:}
+
+\textbf{1. Effects of threshold values.}
+Describe the effects of the different threshold values you tested on the water tower image.
+
+\vspace{0.8em}
+\textbf{2. Comparison with Canny.}
+Compare your edge image with the Canny result and explain what aspects of the Canny
+edge detector account for the differences.
+
+\vspace{0.8em}
+\textbf{3. Most difficult part.}
+Describe the most difficult part of the assignment.
+
+\appendix
+\section*{Python Source Code}
+\codeappendix{[Enter title for Lab04\_functions.py]}{Lab04_functions.py}
+\codeappendix{[Enter title for test\_SpatialFiltering.py]}{test_SpatialFiltering.py}
+\codeappendix{[Enter title for test\_EdgeDetection.py]}{test_EdgeDetection.py}
+
+\end{document}
